@@ -63,7 +63,10 @@ public class ProductoServiceImpl implements ProductoService {
 
     @Override
     public ProductoResponseDto actualizarNombre(Long id, String nuevoNombre) {
-        return null;
+        Producto producto = productoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Producto no encontrado"));
+        producto.setNombre(nuevoNombre);
+        return productoMapper.entityToDto(productoRepository.save(producto));
     }
 
     @Override

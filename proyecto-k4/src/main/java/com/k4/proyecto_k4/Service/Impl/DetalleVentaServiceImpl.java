@@ -32,7 +32,7 @@ public class DetalleVentaServiceImpl implements DetalleVentaService {
     @Override
     public DetalleVentaResponseDto guardar(DetalleVentaRequestDto dto) {
         Producto producto = productoRepository.findById(dto.productoId()).orElseThrow(() -> new RuntimeException("Producto no encontrado"));
-        Venta venta = ventaRepository.findById(dto.productoId()).orElseThrow(() -> new RuntimeException("Venta no encontrada"));
+        Venta venta = ventaRepository.findById(dto.ventaId()).orElseThrow(() -> new RuntimeException("Venta no encontrada"));
         DetalleVenta detalleVenta = detalleVentaMapper.dtoToEntity(dto, producto, venta);
         //Una vez creada la entidad pasamos a insertar con JPA e Hibernate.
         DetalleVenta detalleVentaInsertado = detalleVentaRepository.save(detalleVenta);
@@ -40,7 +40,7 @@ public class DetalleVentaServiceImpl implements DetalleVentaService {
         ProductoDetalleResponseDto dtoProducto = productoMapper.entityToDtoDetalle(detalleVentaInsertado.getProducto());
         VentasResponseDto dtoVenta = ventaMapper.entityToDto(detalleVentaInsertado.getVenta());
         //Se transforma todo en el json de respuesta
-        return detalleVentaMapper.entityToDto(detalleVentaRepository.save(detalleVenta), dtoProducto, dtoVenta);
+        return detalleVentaMapper.entityToDto(detalleVentaInsertado, dtoProducto, dtoVenta);
     }
 
     @Override

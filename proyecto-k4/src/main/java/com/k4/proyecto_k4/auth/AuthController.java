@@ -1,4 +1,4 @@
-package com.k4.proyecto_k4.Controller;
+package com.k4.proyecto_k4.auth;
 
 import com.k4.proyecto_k4.config.JwtService;
 import lombok.RequiredArgsConstructor;

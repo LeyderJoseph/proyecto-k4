@@ -8,10 +8,11 @@ import com.k4.proyecto_k4.model.Producto;
 import com.k4.proyecto_k4.repository.DetalleVentaRepository;
 import com.k4.proyecto_k4.repository.ProductoRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.util.List;
-
+@Service
 @RequiredArgsConstructor
 public class ProductoServiceImpl implements ProductoService {
     private final ProductoRepository productoRepository;

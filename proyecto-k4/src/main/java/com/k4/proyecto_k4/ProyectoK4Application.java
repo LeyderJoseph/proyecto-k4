@@ -6,6 +6,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ProyectoK4Application {
 
-	public static void main(String[] args) {}
+	public static void main(String[] args) {
+		SpringApplication.run(ProyectoK4Application.class, args);
+	}
 
 }
